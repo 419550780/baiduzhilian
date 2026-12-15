@@ -1,0 +1,56 @@
+baidu: &baidu
+   type: http
+   port: 443
+   skip-cert-verify: true
+   headers:
+     X-T5-Auth: 683556433
+     Host: 153.3.236.22:443
+     Connection: Keep-Alive
+ding: &ding
+   type: http
+   port: 443
+   skip-cert-verify: true
+   headers:
+     X-T5-Auth: 683556433
+     Host: 153.3.236.22:443
+     With-At: gw.alicdn.com
+     Connection: Keep-Alive
+cai: &cai
+   type: http
+   port: 443
+   skip-cert-verify: true
+   headers:
+     X-T5-Auth: 683556433
+     Host: 153.3.236.22:443
+     Connection: Keep-Alive
+     dialer-proxy: 电信彩信静态
+proxies:
+ - name: 百度直连动态
+   server: cloudnproxy.baidu.com
+   <<: *baidu
+ - name: 百度连接动态
+   server: cloudnproxy.n.shifen.com
+   <<: *baidu
+ - name: 钉钉直连动态
+   server: cloudnproxy.baidu.com
+   <<: *ding
+ - name: 电信彩信动态
+   server: cloudnproxy.baidu.com
+   <<: *cai
+ - name: 电信彩信静态
+   server: 10.0.0.200
+   type: http
+   port: 80
+proxy-groups:
+ - name: 百度直连
+   icon: "https://v6.gh-proxy.org/https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Baidu_02.png"
+   type: select
+   proxies:
+     - 百度直连动态
+     - 百度连接动态
+     - 钉钉直连动态
+     - 电信彩信动态
+     - 电信彩信静态
+rules:
+ - DOMAIN-KEYWORD,ingest.sentry,REJECT
+ - MATCH,百度直连
